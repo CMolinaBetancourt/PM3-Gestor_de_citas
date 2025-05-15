@@ -1,11 +1,20 @@
-import { Router } from "express";
-import usersRouter from "../routes/usersRouter";
-import usersTurns from "../routes/turnsRouter";
-
+import { Application, Router } from "express";
+import express from "express";
+import morgan from "morgan";
+import cors from "cors";
+import userRouter from "./userRouter";
+// import usersappointment from "./appointmentRouter";
 
 const router: Router = Router();
 
-router.use("/users", usersRouter);
-router.use("/turns", usersTurns);
+export const setUpServer = (server: Application) => {
+  server.use(express.json()); // convierte el body en un objeto de javascript
+  server.use(morgan("dev"));
+  server.use(cors())
+  server.use(router);
+};
+
+router.use("/users", userRouter);
+// router.use("/turns", userappointment);
 
 export default router;

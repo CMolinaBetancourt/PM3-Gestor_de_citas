@@ -1,6 +1,6 @@
-import server from "./server"
-import {PORT} from "./config/envs"
+import { PORT } from "./config/envs";
+import server from "./server";
 
-server.listen(PORT, ()=>{
-  console.log(`Server listening on PORT ${PORT}`)
-})
+server.listen(PORT, () => {
+  console.log(`Server listening on PORT ${PORT}`);
+});

@@ -1,9 +1,10 @@
-import express from "express";
-import router from "./routes/indexRouter";
+import express, { Application } from "express";
+import { setUpServer } from "./routes/indexRouter";
 
-const server = express();
+// //import router from "./routes/indexRouter";
 
-server.use(express.json());// convierte el body en un objero de javascript
-server.use(router);
+const server:Application = express();
+
+setUpServer(server)
 
 export default server;
