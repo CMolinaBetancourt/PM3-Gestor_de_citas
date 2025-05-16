@@ -3,6 +3,7 @@ import express from "express";
 import morgan from "morgan";
 import cors from "cors";
 import userRouter from "./userRouter";
+import appointmentsRouter from "./appointmentsRouter"
 // import usersappointment from "./appointmentRouter";
 
 const router: Router = Router();
@@ -15,6 +16,6 @@ export const setUpServer = (server: Application) => {
 };
 
 router.use("/users", userRouter);
-// router.use("/turns", userappointment);
+router.use("/appointments", appointmentsRouter);
 
 export default router;
