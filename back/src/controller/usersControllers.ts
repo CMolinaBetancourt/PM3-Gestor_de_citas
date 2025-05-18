@@ -8,7 +8,7 @@ export const getUsersController = async (req: Request, res: Response): Promise<v
   try {
     const users: UserDTO[] = await getUserService()
     res.status(200).json({
-      message: "Obtener el listado de todos los usuarios",
+      message: "Listado de todos los usuarios",
       data: users
     })
   } catch (error) {
@@ -23,7 +23,7 @@ export const getUserByIdController = async (req: Request<{id:string}>, res: Resp
   try {
     const userFound: UserDTO | undefined = await getUserByIdService(parseInt(req.params.id,10))
     res.status(200).json({
-      message: "Obtener el detalle de un usuario específico",
+      message: "Detalle de un usuario específico",
       data: userFound
     })
   } catch (error) {
@@ -38,7 +38,7 @@ export const registerUserController = async (req: Request<unknown, unknown, User
   try {
     const newUser: Iuser = await registerUserService(req.body)
     res.status(200).json({
-      message: "Registro de un nuevo usuario",
+      message: "El registro de un nuevo usuario, se realizó con éxito",
       data: newUser
     })
   } catch (error) {

@@ -1,11 +1,10 @@
 import { IAppointment, Status } from "../interfaces/AppointmentInterface";
 import { getUserByIdService } from "./userService";
-import {AppointmentScheduleDTO} from "../dtos/AppointmentsDTO"
+import {AppointmentRegisterDTO} from "../dtos/AppointmentsDTO"
 
 const appointments: IAppointment[] = [];
 
 let identificador: number = 1;
-
 
 export const getAppointmentsService = async (): Promise<IAppointment[]> =>{
     return appointments
@@ -18,24 +17,24 @@ export const getAppointmentByIdService = async (id:number): Promise <IAppointmen
 }
 
 //valido si el usuario existe, si la app actual en su userId es igual al app que está ingresando en su userid, si el app actual en su hora es igual al appoinment en su hora que está ingresando. Y valido la fecha creo un new date con la app actual y obtengo el string de la fecha
-export const scheduleAppointmentService = async (appointment: AppointmentScheduleDTO): Promise <IAppointment> => {
+export const registerAppointmentService = async (appointment: AppointmentRegisterDTO): Promise <IAppointment> => {
     const userFound = await getUserByIdService(appointment.userId)
-    const appointmentFound = appointments.find (app => app.userId === appointment.userId && app.time === appointment.time && new Date(app.date.getTime())=== new Date(appointment.date.getTime()))
-    if(!appointmentFound) throw Error (`La cita que se está intentado crear ya existe`)
+    const appointmentFound = appointments.find(app => app.userId === appointment.userId && app.time === appointment.time && new Date(app.date).getTime() === new Date(appointment.date).getTime());
+    if(appointmentFound) throw Error (`La cita que se está intentado crear ya existe`)
 
     const newAppointment: IAppointment ={
         id: identificador++,
         date: appointment.date,
         time: appointment.time,
         status: Status.active,
-        userId: userFound?.id || 0 // Solo porque se que el usuario existe
+        userId: userFound?.id || 0 
     }
     appointments.push(newAppointment)
     return newAppointment
 }
 
 export const cancelAppointmentService = async (id:number): Promise<void> => {
-       const appointmentFound = await getAppointmentByIdService(id)
+    const appointmentFound = await getAppointmentByIdService(id)
     appointmentFound.status = Status.cancelled
 }
 
