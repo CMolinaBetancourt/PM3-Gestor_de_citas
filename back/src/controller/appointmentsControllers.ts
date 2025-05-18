@@ -1,13 +1,15 @@
 import { Request, Response } from "express";
 import {AppointmentScheduleDTO} from "../dtos/AppointmentsDTO"
+import { IAppointment } from "../interfaces/AppointmentInterface";
+import { cancelAppointmentService, getAppointmentByIdService, getAppointmentsService, scheduleAppointmentService } from "../services/appointmentsService";
 
 
 export const getAppointmentsController = async (req: Request, res: Response): Promise<void> => {
   try {
-    //await getAppointmentsService()
+    const appointments: IAppointment[]= await getAppointmentsService()
     res.status(200).json({
       message: "Obtener el listado de todos los turnos de todos los usuarios",
-      data: []
+      data: appointments
     })
   } catch (error) {
     res.status(500).json({
@@ -19,10 +21,10 @@ export const getAppointmentsController = async (req: Request, res: Response): Pr
 
 export const getAppointmentByIdController = async (req: Request<{id:string}>, res: Response): Promise<void> => {
   try {
-    //await getAppointmentByIdService()
+    const appointmentFound:IAppointment = await getAppointmentByIdService(parseInt(req.params.id,10))
     res.status(200).json({
       message: "Obtener el detalle de un turno específico",
-      data: req.params.id
+      data: appointmentFound
     })
   } catch (error) {
     res.status(500).json({
@@ -34,10 +36,10 @@ export const getAppointmentByIdController = async (req: Request<{id:string}>, re
 
 export const scheduleAppointmentController = async (req: Request<unknown, unknown, AppointmentScheduleDTO>, res: Response): Promise<void> => {
   try {
-    //await scheduleAppointmentService(req.body)
+    const newAppointment: IAppointment = await scheduleAppointmentService(req.body)
     res.status(200).json({
       message: "Agendar un nuevo turno",
-      data: req.body
+      data: newAppointment
     })
   } catch (error) {
     res.status(500).json({
@@ -47,12 +49,11 @@ export const scheduleAppointmentController = async (req: Request<unknown, unknow
   }
 }
 
-export const cancelStatusAppointmentController = async (req: Request<{id:string}>, res: Response): Promise<void> => {
+export const cancelAppointmentController = async (req: Request<{id:string}>, res: Response): Promise<void> => {
   try {
-    //await cancelStatusAppointmentService()
+    await cancelAppointmentService(parseInt(req.params.id,10))
     res.status(200).json({
-      message: "Cambiar el estatus de un turno a 'cancelled'",
-      data: req.params.id
+      message: "Cita cancelada con éxito",
     })
   } catch (error) {
     res.status(500).json({

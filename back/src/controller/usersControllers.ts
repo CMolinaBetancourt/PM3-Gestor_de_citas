@@ -1,12 +1,15 @@
 import { Request, Response } from "express";
-import {UserRegisterDTO, UserLoginDTO} from "../dtos/UserDTO"
+import {UserRegisterDTO, UserLoginDTO, UserDTO} from "../dtos/UserDTO"
+import { getUserByIdService, getUserService, registerUserService,  } from "../services/userService";
+import { Iuser } from "../interfaces/UserInterface";
+
 
 export const getUsersController = async (req: Request, res: Response): Promise<void> => {
   try {
-    //await getUserService()
+    const users: UserDTO[] = await getUserService()
     res.status(200).json({
       message: "Obtener el listado de todos los usuarios",
-      data: []
+      data: users
     })
   } catch (error) {
     res.status(500).json({
@@ -18,10 +21,10 @@ export const getUsersController = async (req: Request, res: Response): Promise<v
 
 export const getUserByIdController = async (req: Request<{id:string}>, res: Response): Promise<void> => {
   try {
-    //await getUserByIdService()
+    const userFound: UserDTO | undefined = await getUserByIdService(parseInt(req.params.id,10))
     res.status(200).json({
       message: "Obtener el detalle de un usuario específico",
-      data: req.params.id
+      data: userFound
     })
   } catch (error) {
     res.status(500).json({
@@ -33,10 +36,10 @@ export const getUserByIdController = async (req: Request<{id:string}>, res: Resp
 
 export const registerUserController = async (req: Request<unknown, unknown, UserRegisterDTO>, res: Response): Promise<void> => {
   try {
-    //await registerUserService(req.body)
+    const newUser: Iuser = await registerUserService(req.body)
     res.status(200).json({
       message: "Registro de un nuevo usuario",
-      data: req.body
+      data: newUser
     })
   } catch (error) {
     res.status(500).json({
@@ -48,7 +51,7 @@ export const registerUserController = async (req: Request<unknown, unknown, User
 
 export const loginUserController = async (req: Request<unknown, unknown, UserLoginDTO>, res: Response): Promise<void> => {
   try {
-    //await loginUserService(req.body)
+    //= await loginUserService(req.body)
     res.status(200).json({
       message: "Login del usuario en la aplicación",
       data: req.body

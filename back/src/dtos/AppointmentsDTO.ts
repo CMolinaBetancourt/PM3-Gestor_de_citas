@@ -1,5 +1,7 @@
+// eso es lo que recibo del front
+
 export interface AppointmentScheduleDTO {
-  fecha: string;
-  hora: string;
-  estado: string;
+  date: Date;
+  time: string;
+  userId: number,
 }
