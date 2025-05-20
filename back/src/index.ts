@@ -1,6 +1,16 @@
-import { PORT } from "./config/envs";
+import { config } from "./config/envs";
 import server from "./server";
+import "reflect-metadata";
+import { AppDataSource } from "./config/data-source";
 
-server.listen(PORT, () => {
-  console.log(`Server listening on PORT ${PORT}`);
-});
+
+AppDataSource.initialize()
+  .then(() => {
+    console.log("Conexión a la base de datos realizada con éxito");
+    server.listen(config.PORT, () => {
+      console.log(` Server listening on port ${config.PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.error(`Error al conectar a la base de datos: ${error}`);
+  });
