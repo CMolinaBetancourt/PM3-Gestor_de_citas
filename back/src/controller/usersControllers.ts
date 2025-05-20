@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import {UserRegisterDTO, UserLoginDTO, UserDTO} from "../dtos/UserDTO"
-import { getUserByIdService, getUserService, registerUserService,  } from "../services/userService";
-import { Iuser } from "../interfaces/UserInterface";
+import { getUserByIdService, getUserService, loginUserService, registerUserService,  } from "../services/userService";
+import { User } from "../entities/User.entity";
 
 
 export const getUsersController = async (req: Request, res: Response): Promise<void> => {
@@ -36,7 +36,7 @@ export const getUserByIdController = async (req: Request<{id:string}>, res: Resp
 
 export const registerUserController = async (req: Request<unknown, unknown, UserRegisterDTO>, res: Response): Promise<void> => {
   try {
-    const newUser: Iuser = await registerUserService(req.body)
+    const newUser: User = await registerUserService(req.body)
     res.status(200).json({
       message: "El registro de un nuevo usuario, se realizó con éxito",
       data: newUser
@@ -51,10 +51,10 @@ export const registerUserController = async (req: Request<unknown, unknown, User
 
 export const loginUserController = async (req: Request<unknown, unknown, UserLoginDTO>, res: Response): Promise<void> => {
   try {
-    //= await loginUserService(req.body)
+   const user: User | null = await loginUserService(req.body)
     res.status(200).json({
-      message: "Login del usuario en la aplicación",
-      data: req.body
+      message: "Usuario logueado en la aplicación",
+      data: user?.email
     })
   } catch (error) {
     res.status(500).json({
