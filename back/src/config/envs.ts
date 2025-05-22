@@ -12,4 +12,4 @@ export const config: IConfig = {
   DB_SYNC: process.env.DB_SYNC ? process.env.DB_SYNC === "true" : true,
   DB_DROPSCHEMA: process.env.DB_DROPSCHEMA ? process.env.DB_DROPSCHEMA === "true" : true,
   DB_LOGG: process.env.DB_LOGG ? process.env.DB_LOGG === "true" : true,
-}
+};

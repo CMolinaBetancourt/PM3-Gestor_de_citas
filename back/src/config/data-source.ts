@@ -2,7 +2,6 @@ import { DataSource, Repository } from "typeorm";
 import { config } from "./envs";
 import { Credential } from "../entities/Credential.entity";
 import { User } from "../entities/User.entity";
-import { Appointment } from "../entities/Appointment.entity";
 
 export const AppDataSource = new DataSource({
   type: "postgres",
@@ -17,6 +16,7 @@ export const AppDataSource = new DataSource({
   entities: ["src/entities/**/*.ts"],
 });
 
-export const UserModel: Repository<User> = AppDataSource.getRepository(User)
-export const CredentialModel: Repository<Credential> = AppDataSource.getRepository(Credential)
-export const AppointmentModel: Repository<Appointment> = AppDataSource.getRepository(Appointment)
+// en proyectos grandes estos repo los puedo llevar a una carpeta repo y puedo ahí agregar validaciones y funcionalidades
+export const UserModel: Repository<User> = AppDataSource.getRepository(User);
+export const CredentialModel: Repository<Credential> =
+  AppDataSource.getRepository(Credential);

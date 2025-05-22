@@ -1,3 +1,4 @@
+import { EntityManager } from "typeorm";
 import { CredentialModel } from "../config/data-source";
 import { Credential } from "../entities/Credential.entity";
 import { CustomError } from "../utils/customeError";
@@ -30,14 +31,16 @@ export const checkUserCredential = async (username: string, password: string): P
   else throw new CustomError(400, `Credenciales incorrectas`)
 };
 
-export const getCredentialService = async (username: string, password: string): Promise<Credential> => {
+export const getCredentialService = async (entityManager: EntityManager, username: string, password: string): Promise<Credential> => {
   await checkUserExist(username);
   const cryptPassword = await cryptPass(password);
-  const newCredential = CredentialModel.create({
+
+  // le debo dar el modelo de la credencial para que la cree
+  const newCredential = entityManager.create( Credential,{
     username,
     password: cryptPassword,
   })
-  const credentialSave = await CredentialModel.save(newCredential)
+  const credentialSave = await entityManager.save(newCredential)
   return credentialSave
 };  
 

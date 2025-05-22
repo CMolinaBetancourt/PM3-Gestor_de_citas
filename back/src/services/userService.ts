@@ -1,4 +1,4 @@
-import { UserModel } from "../config/data-source";
+import { AppDataSource, UserModel } from "../config/data-source";
 import { UserDTO, UserLoginDTO, UserRegisterDTO } from "../dtos/UserDTO";
 import { Credential } from "../entities/Credential.entity";
 import { User } from "../entities/User.entity";
@@ -17,26 +17,31 @@ export const getUserByIdService = async (
     where: {
       id: id,
     },
-    relations: ["credentials"],
+    relations: ["appointments"],
   });
 
   if (!userFound) throw Error(`El usuario con id ${id} no fue encontrado`);
   return userFound;
 };
 
+// entity manager evita que se rompa el flujo y no queden credenciales huerfanas
 export const registerUserService = async (user: UserRegisterDTO): Promise<User>=> {
   validationUserAge(user.name, user.birthdate)
-  const credentialId: Credential = await getCredentialService(user.username, user.password);
-  const newUser = UserModel.create({
+  
+ const newUserresultadoTransaccion = await AppDataSource.transaction(async(entityManager)=> {
+    const credentialId: Credential = await getCredentialService(entityManager, user.username, user.password);
+    const newUser = entityManager.create(User, {
     name: user.name,
     email: user.email,
     nDni: user.nDni,
     birthdate: new Date(user.birthdate), // creo un new Date con el string que me va a llegar
     credentials: credentialId,
   })
- await UserModel.save (newUser);
+  await entityManager.save (newUser);
  return newUser
-};
+});
+return newUserresultadoTransaccion
+  }
 
 export const loginUserService = async (userCredentials: UserLoginDTO): Promise <User| null > =>{
   const credential: Credential = await checkUserCredential(userCredentials.username, userCredentials.password)

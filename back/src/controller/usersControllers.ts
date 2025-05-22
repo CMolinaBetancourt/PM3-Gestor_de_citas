@@ -27,7 +27,7 @@ export const getUserByIdController = async (req: Request<{id:string}>, res: Resp
       data: userFound
     })
   } catch (error) {
-    res.status(500).json({
+    res.status(404).json({
       message: "Ocurrió un error",
       error: error instanceof Error ? error.message : "Error desconocido"
     })
@@ -37,12 +37,12 @@ export const getUserByIdController = async (req: Request<{id:string}>, res: Resp
 export const registerUserController = async (req: Request<unknown, unknown, UserRegisterDTO>, res: Response): Promise<void> => {
   try {
     const newUser: User = await registerUserService(req.body)
-    res.status(200).json({
+    res.status(201).json({
       message: "El registro de un nuevo usuario, se realizó con éxito",
-      data: newUser
+      data: newUser?.email
     })
   } catch (error) {
-    res.status(500).json({
+    res.status(400).json({
       message: "Ocurrió un error",
       error: error instanceof Error ? error.message : "Error desconocido"
     })
@@ -54,10 +54,10 @@ export const loginUserController = async (req: Request<unknown, unknown, UserLog
    const user: User | null = await loginUserService(req.body)
     res.status(200).json({
       message: "Usuario logueado en la aplicación",
-      data: user?.email
+      data: user
     })
   } catch (error) {
-    res.status(500).json({
+    res.status(400).json({
       message: "Ocurrió un error",
       error: error instanceof Error ? error.message : "Error desconocido"
     })

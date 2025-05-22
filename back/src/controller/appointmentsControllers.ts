@@ -1,12 +1,12 @@
 import { Request, Response } from "express";
 import {AppointmentRegisterDTO} from "../dtos/AppointmentsDTO"
-import { IAppointment } from "../interfaces/AppointmentInterface";
 import { cancelAppointmentService, getAppointmentByIdService, getAppointmentsService, registerAppointmentService} from "../services/appointmentsService";
+import { Appointment } from "../entities/Appointment.entity";
 
 
 export const getAppointmentsController = async (req: Request, res: Response): Promise<void> => {
   try {
-    const appointments: IAppointment[]= await getAppointmentsService()
+    const appointments: Appointment[]= await getAppointmentsService()
     res.status(200).json({
       message: "Listado de todos los turnos de todos los usuarios",
       data: appointments
@@ -21,7 +21,7 @@ export const getAppointmentsController = async (req: Request, res: Response): Pr
 
 export const getAppointmentByIdController = async (req: Request<{id:string}>, res: Response): Promise<void> => {
   try {
-    const appointmentFound:IAppointment = await getAppointmentByIdService(parseInt(req.params.id,10))
+    const appointmentFound:Appointment = await getAppointmentByIdService(parseInt(req.params.id,10))
     res.status(200).json({
       message: "Detalle de un turno específico",
       data: appointmentFound
@@ -36,13 +36,13 @@ export const getAppointmentByIdController = async (req: Request<{id:string}>, re
 
 export const registerAppointmentController = async (req: Request<unknown, unknown, AppointmentRegisterDTO>, res: Response): Promise<void> => {
   try {
-    const appointmentCreated: IAppointment = await registerAppointmentService(req.body)
-    res.status(200).json({
+    const appointmentCreated: Appointment = await registerAppointmentService(req.body)
+    res.status(201).json({
       message: "Un nuevo turno ha sido agendado",
       data: appointmentCreated
     })
   } catch (error) {
-    res.status(500).json({
+    res.status(400).json({
       message: "Ocurrió un error",
       error: error instanceof Error ? error.message : "Error desconocido"
     })

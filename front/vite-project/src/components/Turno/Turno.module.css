@@ -1,0 +1,73 @@
+.appointmentCard {
+  background-color: #faefef;
+  border: #1a1a1a;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(6, 6, 6, 0.5);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: rgb(253, 249, 249);
+  font-family: "Arial Narrow", Arial, sans-serif;
+}
+
+.appointmentCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+.appointmentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid rgba(220, 11, 11, 0.1);
+}
+
+.appointmentHeader h3 {
+  color: #db0e0e;
+  font-size: 1.6rem;
+  margin: 0;
+  font: "Arial Narrow", Arial, sans-serif;
+}
+
+.statusActive {
+  background-color: #0e850e;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.statusInactive {
+  background-color: #b30000;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.appointmentDetails p {
+  margin: 8px 0;
+  font-size: 1.1rem;
+  font: "Arial Narrow", Arial, sans-serif;
+}
+
+.appointmentDetails p strong {
+  font: "Arial Narrow", Arial, sans-serif;
+  color: #050505;
+  margin-right: 8px;
+  font-weight: 600;
+}
+
+.appointmentDetails p span {
+  font: "Arial Narrow", Arial, sans-serif;
+  color: #222222;
+  margin-right: 8px;
+  font-weight: 200;
+}

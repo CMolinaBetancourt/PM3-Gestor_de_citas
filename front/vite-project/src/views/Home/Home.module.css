@@ -1,0 +1,24 @@
+.title{
+    color: rgb(253, 249, 249);
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+
+}
+
+.subtitle{
+    color: #db0e0e;
+    font-family:  'Arial Narrow', Arial, sans-serif;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+
+}
+
+.divtitle{
+    margin:0;
+    background-color: rgb(17, 16, 16);
+    height: 35vh;
+    text-align: center;
+    padding-top: 10px;
+}

@@ -1,41 +1,50 @@
-import { IAppointment, Status } from "../interfaces/AppointmentInterface";
+import { Status } from "../interfaces/AppointmentInterface";
 import { getUserByIdService } from "./userService";
 import {AppointmentRegisterDTO} from "../dtos/AppointmentsDTO"
+import { AppointmentRepository } from "../repositories/Appoinment.Repository";
+import { Appointment } from "../entities/Appointment.entity";
+import { CustomError } from "../utils/customeError";
 
-const appointments: IAppointment[] = [];
-
-let identificador: number = 1;
-
-export const getAppointmentsService = async (): Promise<IAppointment[]> =>{
-    return appointments
+export const getAppointmentsService = async (): Promise<Appointment[]> =>{
+    return await AppointmentRepository.find()
 }
 
-export const getAppointmentByIdService = async (id:number): Promise <IAppointment> => {
-    const appointmentFound = appointments.find (app => app.id === id)
+export const getAppointmentByIdService = async (id:number): Promise <Appointment> => {
+    const appointmentFound = await AppointmentRepository.findOne ({
+        where:{
+            id
+        }
+    })
     if(!appointmentFound) throw Error (`La cita con id: ${id} no fue encontrada`)
     return appointmentFound
 }
 
 //valido si el usuario existe, si la app actual en su userId es igual al app que está ingresando en su userid, si el app actual en su hora es igual al appoinment en su hora que está ingresando. Y valido la fecha creo un new date con la app actual y obtengo el string de la fecha
-export const registerAppointmentService = async (appointment: AppointmentRegisterDTO): Promise <IAppointment> => {
-    const userFound = await getUserByIdService(appointment.userId)
-    const appointmentFound = appointments.find(app => app.userId === appointment.userId && app.time === appointment.time && new Date(app.date).getTime() === new Date(appointment.date).getTime());
-    if(appointmentFound) throw Error (`La cita que se está intentado crear ya existe`)
+export const registerAppointmentService = async (appointment: AppointmentRegisterDTO): Promise <Appointment> => {
+    
+    await getUserByIdService(appointment.userId)
+    AppointmentRepository.validateAllowAppointment(appointment.date, appointment.time)
+    await AppointmentRepository.validateExistingAppointment(appointment.userId, appointment.date, appointment.time)
 
-    const newAppointment: IAppointment ={
-        id: identificador++,
-        date: appointment.date,
+    const newAppointment = AppointmentRepository.create({
+        date: appointment.date, 
         time: appointment.time,
-        status: Status.active,
-        userId: userFound?.id || 0 
-    }
-    appointments.push(newAppointment)
-    return newAppointment
+        user:{
+            id:appointment.userId
+        }
+    })
+    return await AppointmentRepository.save(newAppointment)
 }
 
 export const cancelAppointmentService = async (id:number): Promise<void> => {
-    const appointmentFound = await getAppointmentByIdService(id)
+    const appointmentFound = await AppointmentRepository.findOne({
+    where:{
+            id
+        }
+    })
+    if(!appointmentFound) throw new CustomError (400, `La cita con id: ${id} no existe`)
     appointmentFound.status = Status.cancelled
+    await AppointmentRepository.save(appointmentFound)
 }
 
 // Implementar una función que pueda retornar el arreglo completo de turnos.
