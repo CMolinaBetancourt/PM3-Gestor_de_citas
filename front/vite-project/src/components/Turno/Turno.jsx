@@ -5,13 +5,7 @@ export default function Turno({ id, date, time, status }) {
     <div className={Styles.appointmentCard}>
       <div className={Styles.appointmentHeader}>
         <h3>Cita #{id}</h3>
-        <span
-          className={
-            status === "Active" ? Styles.statusActive : Styles.statusInactive
-          }
-        >
-          {status}
-        </span>
+        <span className={status === "active" ? Styles.statusActive : Styles.statusInactive}>{status}</span>
       </div>
       <div className={Styles.appointmentDetails}>
         <p>

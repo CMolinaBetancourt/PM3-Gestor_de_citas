@@ -5,8 +5,10 @@ import { AppointmentRepository } from "../repositories/Appoinment.Repository";
 import { Appointment } from "../entities/Appointment.entity";
 import { CustomError } from "../utils/customeError";
 
-export const getAppointmentsService = async (): Promise<Appointment[]> =>{
-    return await AppointmentRepository.find()
+export const getAppointmentsService = async(): Promise<Appointment[]> => {
+  const appointments: Appointment[] = await AppointmentRepository.find()
+  if(appointments.length === 0) throw new CustomError(404, `No hay citas registradas`)
+    return appointments
 }
 
 export const getAppointmentByIdService = async (id:number): Promise <Appointment> => {
@@ -43,6 +45,7 @@ export const cancelAppointmentService = async (id:number): Promise<void> => {
         }
     })
     if(!appointmentFound) throw new CustomError (400, `La cita con id: ${id} no existe`)
+    AppointmentRepository.validateAllowCancellation(appointmentFound.date)
     appointmentFound.status = Status.cancelled
     await AppointmentRepository.save(appointmentFound)
 }

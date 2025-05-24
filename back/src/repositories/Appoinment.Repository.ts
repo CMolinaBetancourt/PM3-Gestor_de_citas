@@ -30,8 +30,8 @@ export const AppointmentRepository = AppDataSource.getRepository(Appointment).ex
     }
 
     const appointmentHour = appointmentMoment.hour();
-    if (appointmentHour < 9 || appointmentHour > 17) {
-      throw new CustomError(400, `Las citas deben agendarse entre las 9 a.m. y las 5 p.m.`);
+    if (appointmentHour < 9 || appointmentHour >= 17) {
+      throw new CustomError(400, `Horario de atención para citas entre 9 a.m. y 5 p.m. Agende su cita en este horario`);
     }
   },
 
@@ -47,7 +47,19 @@ export const AppointmentRepository = AppDataSource.getRepository(Appointment).ex
     })
 
     if(appointmentFound) throw new CustomError(400, `La cita con fecha: ${date} y hora ${time} ya existe para el usuario con id: ${userId}`)
+  },
+
+
+validateAllowCancellation: function(date: Date): void {
+    const nowInCanada = moment().tz(CANADA_TIMEZONE);
+    const appointmentMoment = moment(date).tz(CANADA_TIMEZONE).startOf('day'); 
+    const dayBeforeAppointment = appointmentMoment.clone().subtract(1, 'day').endOf('day'); 
+    if (nowInCanada.isAfter(dayBeforeAppointment)) {
+    throw new CustomError(400, `La cita solo puede ser cancelada hasta el día anterior`);
+    }
   }
+
+
 });
 
 //puedo extenderla- para fechas se recomienda librerias como Moment

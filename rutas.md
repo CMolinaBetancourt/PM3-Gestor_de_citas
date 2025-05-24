@@ -2,7 +2,7 @@
 
 ## Rutas
 
-### GET /user/:id  
+### GET /user/:id - OK
 
 - **Descripción:** Obtiene un usuario por su id junto con sus turnos.
 - **Parámetros:** id: id del usuario.
@@ -54,7 +54,7 @@
   - 201: Si el usuario fue creado.
   - 400: Si los datos son incorrectos.
 
-### POST /users/login
+### POST /users/login - OK
 
 - **Descripción:** Inicia sesión de un usuario.
 - **Parámetros:**
@@ -82,7 +82,7 @@
   }
   ```
 
-### GET /appointments/:id
+### GET /appointments/:id - OK
 
 - **Descripción:** Obtiene el detalle de un turno.
 
@@ -92,7 +92,7 @@
   - 200: Si el turno fue encontrado.
   - 404: Si el turno no fue encontrado.
 
-### POST /appointments/schedule 
+### POST /appointments/schedule - OK
 
 - **Descripción:** Crea un nuevo turno.
 - **Parámetros:**
@@ -105,7 +105,7 @@
   - 201: Si el turno fue creado.
   - 400: Si los datos son incorrectos.
 
-### PUT /appointments/cancel/:id
+### PUT /appointments/cancel/:id -OK
 
 - **Descripción:** Cancela un turno.
 - **Parámetros:** id: id del turno.
@@ -114,7 +114,7 @@
   - 200: Si el turno fue cancelado.
   - 404: Si el turno no fue encontrado.
 
-### GET /appointments
+### GET /appointments - OK
 
 - **Descripción:** Obtiene todos los turnos.
 

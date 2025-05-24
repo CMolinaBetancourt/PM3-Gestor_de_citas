@@ -8,11 +8,11 @@ export const getAppointmentsController = async (req: Request, res: Response): Pr
   try {
     const appointments: Appointment[]= await getAppointmentsService()
     res.status(200).json({
-      message: "Listado de todos los turnos de todos los usuarios",
+      message: "Listado de todas las citas de todos los usuarios",
       data: appointments
     })
   } catch (error) {
-    res.status(500).json({
+    res.status(404).json({
       message: "Ocurrió un error",
       error: error instanceof Error ? error.message : "Error desconocido"
     })
@@ -23,11 +23,11 @@ export const getAppointmentByIdController = async (req: Request<{id:string}>, re
   try {
     const appointmentFound:Appointment = await getAppointmentByIdService(parseInt(req.params.id,10))
     res.status(200).json({
-      message: "Detalle de un turno específico",
+      message: "Detalle de la cita",
       data: appointmentFound
     })
   } catch (error) {
-    res.status(500).json({
+    res.status(404).json({
       message: "Ocurrió un error",
       error: error instanceof Error ? error.message : "Error desconocido"
     })
@@ -56,7 +56,7 @@ export const cancelAppointmentController = async (req: Request<{id:string}>, res
       message: "Cita cancelada con éxito",
     })
   } catch (error) {
-    res.status(500).json({
+    res.status(404).json({
       message: "Ocurrió un error",
       error: error instanceof Error ? error.message : "Error desconocido"
     })

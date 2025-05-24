@@ -12,7 +12,7 @@ const NavBar = () => {
       <nav className={styles.navbar} >
         <ul>
           <li className={styles.navbaril}> <a href="#">Home</a> </li>
-          <li className={styles.navbaril}> <a href="#">Sobre mi</a> </li>
+          <li className={styles.navbaril}> <a href="#">¿Qué es el coaching?</a> </li>
           <li className={styles.navbaril}> <a href="#">Agenda tus citas</a> </li>
           <li className={styles.navbaril}> <a href="#">Contacto</a> </li>
         </ul>

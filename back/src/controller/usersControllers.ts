@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import {UserRegisterDTO, UserLoginDTO, UserDTO} from "../dtos/UserDTO"
 import { getUserByIdService, getUserService, loginUserService, registerUserService,  } from "../services/userService";
 import { User } from "../entities/User.entity";
+import { PostgresError } from "../interfaces/PostgresErrorInterface";
 
 
 export const getUsersController = async (req: Request, res: Response): Promise<void> => {
@@ -23,7 +24,7 @@ export const getUserByIdController = async (req: Request<{id:string}>, res: Resp
   try {
     const userFound: UserDTO | undefined = await getUserByIdService(parseInt(req.params.id,10))
     res.status(200).json({
-      message: "Detalle de un usuario específico",
+      message: "El usuario fue encontrado",
       data: userFound
     })
   } catch (error) {
@@ -38,13 +39,14 @@ export const registerUserController = async (req: Request<unknown, unknown, User
   try {
     const newUser: User = await registerUserService(req.body)
     res.status(201).json({
-      message: "El registro de un nuevo usuario, se realizó con éxito",
+      message: "El registro del usuario, se realizó con éxito",
       data: newUser?.email
     })
   } catch (error) {
+    const err = error as PostgresError
     res.status(400).json({
       message: "Ocurrió un error",
-      error: error instanceof Error ? error.message : "Error desconocido"
+      error: error instanceof Error ? err.detail ? err.detail : err.message : "Error desconocido"
     })
   }
 }
@@ -54,7 +56,8 @@ export const loginUserController = async (req: Request<unknown, unknown, UserLog
    const user: User | null = await loginUserService(req.body)
     res.status(200).json({
       message: "Usuario logueado en la aplicación",
-      data: user
+      login:true,
+      user: user
     })
   } catch (error) {
     res.status(400).json({
