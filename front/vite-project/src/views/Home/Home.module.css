@@ -1,24 +1,120 @@
-.title{
+.title {
     color: rgb(253, 249, 249);
     font-family: 'Arial Narrow', Arial, sans-serif;
     font-size: 3.5rem;
     font-weight: 700;
-
+    margin: 0 0 1rem 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-.subtitle{
+.subtitle {
     color: #db0e0e;
-    font-family:  'Arial Narrow', Arial, sans-serif;
+    font-family: 'Arial Narrow', Arial, sans-serif;
     font-size: 2rem;
-    margin-bottom: 1.5rem;
+    margin: 0 0 1.5rem 0;
     opacity: 0.9;
-
+    font-weight: 500;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.3;
 }
 
-.divtitle{
-    margin:0;
+.divtitle {
+    margin: 0;
     background-color: rgb(17, 16, 16);
-    height:250px;
+    min-height: 350px;
     text-align: center;
-    padding-top: 10px;
+    padding: 3rem 2rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.divp {
+    background-color: rgb(253, 249, 249);
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    padding: 3rem 2rem;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.divp h3 {
+    color: rgb(17, 16, 16);
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin: 0 0 1.5rem 0;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+}
+
+.divp p {
+    color: rgb(8, 8, 8);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+    font-weight: 400;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+        padding: 0 1rem;
+    }
+    
+    .subtitle {
+        font-size: 1.5rem;
+        padding: 0 1rem;
+    }
+    
+    .divtitle {
+        min-height: 300px;
+        padding: 2rem 1rem;
+    }
+    
+    .divp {
+        padding: 2rem 1rem;
+    }
+    
+    .divp h3 {
+        font-size: 1.8rem;
+    }
+    
+    .divp p {
+        font-size: 1.1rem;
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .divtitle {
+        min-height: 250px;
+        padding: 1.5rem 0.75rem;
+    }
+    
+    .divp {
+        padding: 1.5rem 0.75rem;
+    }
+    
+    .divp h3 {
+        font-size: 1.5rem;
+    }
+    
+    .divp p {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
 }
