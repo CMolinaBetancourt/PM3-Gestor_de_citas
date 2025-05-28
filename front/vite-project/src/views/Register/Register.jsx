@@ -4,6 +4,7 @@ import styles from "./Register.module.css";
 import registerValidate from "../../helpers/registerValidate";
 import axios from "axios"
 import Swal from "sweetalert2"
+import { Link } from "react-router-dom"; 
 
 export default function Register() {
   const [showPassword, setShowPassword] = useState(false); // State for password visibility
@@ -182,6 +183,12 @@ export default function Register() {
       >
         Submit
       </button>
+       <br /> 
+      <label className={styles.labelink}>
+        Ya tienes una cuenta? <Link to="/login">Inicia sesión!</Link>
+      </label>
     </form>
+    
   );
+  
 }

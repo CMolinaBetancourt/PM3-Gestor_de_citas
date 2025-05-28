@@ -13,9 +13,10 @@
   margin-bottom: 2rem;
   font-size: 1.8rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: #db0e0e;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+   border-bottom: 3px solid rgba(58, 27, 212, 0.1);
 }
 
 .formGroup {
@@ -136,6 +137,10 @@
   box-shadow: none;
 }
 
+.labelink{
+ text-align: center
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
   .formContainer {
@@ -172,3 +177,5 @@
     padding: 0.75rem 1.25rem;
   }
 }
+
+

@@ -1,3 +1,4 @@
+
 .title {
     color: rgb(253, 249, 249);
     font-family: 'Arial Narrow', Arial, sans-serif;
@@ -23,7 +24,7 @@
 .divtitle {
     margin: 0;
     background-color: rgb(17, 16, 16);
-    min-height: 350px;
+    min-height: 300px;
     text-align: center;
     padding: 3rem 2rem 2rem 2rem;
     display: flex;
@@ -33,7 +34,7 @@
 }
 
 .divp {
-    background-color: rgb(253, 249, 249);
+    
     font-family: 'Arial Narrow', Arial, sans-serif;
     padding: 3rem 2rem;
     text-align: center;
@@ -51,13 +52,89 @@
 
 .divp p {
     color: rgb(8, 8, 8);
-    font-size: 1.2rem;
+    font-size: 1.6rem;
     line-height: 1.6;
     max-width: 800px;
     margin: 0 auto;
     font-weight: 400;
     text-align: justify;
     text-justify: inter-word;
+}
+
+/* Services Section */
+.servicesSection {
+    background-color: #f9fafb;
+    padding: 4rem 2rem;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+}
+
+.servicesTitle {
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-align: center;
+    color: rgb(17, 16, 16);
+    margin-bottom: 3rem;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+}
+
+.servicesGrid {
+    display: grid;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .servicesGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.serviceCard {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    border-top: 4px solid #db0e0e;
+    transition: transform 0.2s ease-in-out;
+}
+
+.serviceCard:hover {
+    transform: translateY(-4px);
+}
+
+.iconContainer {
+    width: 4rem;
+    height: 4rem;
+    background-color: #db0e0e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.userIcon,
+.targetIcon,
+.trendIcon {
+    font-size: 2rem;
+    color: white;
+}
+
+.serviceTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgb(17, 16, 16);
+    margin-bottom: 2.5rem;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+}
+
+.serviceDescription {
+    color: #4b5563;
+    line-height: 1.5;
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 1.5rem;
 }
 
 /* Responsive Design */
@@ -89,6 +166,18 @@
         font-size: 1.1rem;
         text-align: left;
     }
+
+    .servicesSection {
+        padding: 3rem 1rem;
+    }
+
+    .servicesTitle {
+        font-size: 1.8rem;
+    }
+
+    .serviceCard {
+        padding: 1.5rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -116,5 +205,25 @@
     .divp p {
         font-size: 1rem;
         line-height: 1.5;
+    }
+
+    .servicesSection {
+        padding: 2rem 0.75rem;
+    }
+
+    .servicesTitle {
+        font-size: 1.5rem;
+    }
+
+    .serviceCard {
+        padding: 1.25rem;
+    }
+
+    .serviceTitle {
+        font-size: 1.1rem;
+    }
+
+    .serviceDescription {
+        font-size: 0.9rem;
     }
 }

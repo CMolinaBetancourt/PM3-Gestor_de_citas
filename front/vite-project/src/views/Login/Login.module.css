@@ -26,12 +26,13 @@
 }
 
 .loginHeader h2 {
-  color: #2c3e50; 
+  color:  #db0e0e; 
   font-size: 1.8rem;
   text-transform: uppercase;
   font-weight: 600;
   letter-spacing: 0.5px;
   margin: 0;
+   border-bottom: 3px solid rgba(58, 27, 212, 0.1);
 }
 
 .formGroup {

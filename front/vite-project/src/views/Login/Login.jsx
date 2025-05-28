@@ -1,16 +1,20 @@
 import styles from "./Login.module.css";
 import loginValidate from "../../helpers/loginValidate";
-import axios from 'axios';
-import Swal from 'sweetalert2';
+import axios from "axios";
+import Swal from "sweetalert2";
 import { useFormik } from "formik";
+import { Link, useNavigate } from "react-router-dom"; 
 
 export default function Login() {
+
+  const navigate = useNavigate()
+
   const formik = useFormik({
     initialValues: {
       username: "",
       password: "",
     },
-    initialErrors:{
+    initialErrors: {
       username: "El usuario es requerido ",
       password: "La contraseña es requerida",
     },
@@ -19,16 +23,24 @@ export default function Login() {
       axios
         .post("http://localhost:3000/users/login", values)
         .then((res) => {
-          if (res.status === 200) {
+          if (res.status === 200)
+            localStorage.setItem("user", JSON.stringify(res.data.user));
+
+          const user = localStorage.getItem("user");
+        
+          console.log(JSON.parse(user));
+
+          {
             Swal.fire({
               icon: "success",
               title: "¡Genial! 🎉",
               text: "¡Bienvenido! Has iniciado sesión correctamente ✨",
             });
+            navigate ("/")
           }
         })
         .catch((err) => {
-          console.log(err)
+          console.log(err);
           if (err.status === 400) {
             Swal.fire({
               icon: "error",
@@ -46,9 +58,9 @@ export default function Login() {
         <div className={styles.loginHeader}>
           <h2>Formulario De Login</h2>
         </div>
-        
+
         <form onSubmit={formik.handleSubmit}>
-          {/* Campo Username */}
+        
           <div className={styles.formGroup}>
             <label className={styles.formLabel}>Username:</label>
             <input
@@ -65,7 +77,7 @@ export default function Login() {
             )}
           </div>
 
-          {/* Campo Password */}
+          
           <div className={styles.formGroup}>
             <label className={styles.formLabel}>Password:</label>
             <input
@@ -82,7 +94,7 @@ export default function Login() {
             )}
           </div>
 
-          {/* Botón Submit */}
+       
           <button
             className={styles.submitButton}
             type="submit"
@@ -90,12 +102,17 @@ export default function Login() {
               Object.keys(formik.errors).length > 0 ||
               !formik.values.username ||
               !formik.values.password
-              
             }
           >
             Submit
           </button>
         </form>
+
+       
+        <br />
+        <label>
+          Si aún no tienes una cuenta, <Link to="/register">Regístrate!</Link>
+        </label>
       </div>
     </div>
   );

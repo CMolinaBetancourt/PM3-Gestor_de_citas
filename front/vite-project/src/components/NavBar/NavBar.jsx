@@ -1,28 +1,70 @@
 import styles from "./Navbar.module.css";
 import Logoheader from "../../assets/Logoheader.png";
+import { Link, useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
-const NavBar = () => {
+const NavBar = ({setUser}) => {
+const navigate = useNavigate()
+
+const handleLogout = () => {
+     Swal.fire({
+    title: '¿Estás seguro?',
+    text: "¿Realmente quieres cerrar tu sesión?",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Sí, cerrar sesión',
+    cancelButtonText: 'No, quedarme'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      localStorage.removeItem("user"); 
+      Swal.fire(
+        '¡Sesión cerrada!',
+        'Has cerrado tu sesión exitosamente.',
+        'success'
+      );
+      setUser(false)
+      navigate("/login"); // Redirige después de cerrar sesión
+    }
+  });
+};
+
+    
+
   return (
     <>
       <div className={styles.navbardiv}>
-        <img className={styles.logo} src={Logoheader} />
+        <img className={styles.logo} src={Logoheader} alt="Logo" />
         <nav className={styles.navbar}>
           <ul>
             <li className={styles.navbaril}>
-              {" "}
-              <a href="#">Home</a>{" "}
+              <Link
+                to="/"
+                className={`${styles.navbarilA} ${location.pathname === '/' ? styles.active : ''}`}
+              >
+                Home
+              </Link>
             </li>
+
             <li className={styles.navbaril}>
-              {" "}
-              <a href="#">¿Qué es el coaching?</a>{" "}
+              <Link
+                to="/misturnos"
+                className={`${styles.navbarilA} ${location.pathname === '/misturnos' ? styles.active : ''}`}
+              >
+                Mis citas
+              </Link>
             </li>
-            <li className={styles.navbaril}>
-              {" "}
-              <a href="#">Agenda tus citas</a>{" "}
-            </li>
-            <li className={styles.navbaril}>
-              {" "}
-              <a href="#">Contacto</a>{" "}
+
+           <li className={styles.navbaril}>
+              <span
+                className={styles.navbarilA} // Aplica los estilos base y de hover
+                onClick={handleLogout}
+                style={{ cursor: 'pointer' }} // Añade un cursor de puntero para indicar que es clickeable
+                
+              >
+                Logout
+              </span>
             </li>
           </ul>
         </nav>

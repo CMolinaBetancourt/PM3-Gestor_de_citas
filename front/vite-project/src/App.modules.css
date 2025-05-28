@@ -4,3 +4,7 @@ body{
     width: auto;
     height: auto;
 }
+.logo {
+    width: 350px;
+    height: 60px;
+}
