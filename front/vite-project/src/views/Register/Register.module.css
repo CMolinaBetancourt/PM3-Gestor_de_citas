@@ -6,6 +6,19 @@
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  
+}
+
+.logo {
+    width: 350px;
+    height: 60px;
+    
+}
+
+.headerContainer{
+ display: flex;
+    justify-content: center; 
+    align-items: center; 
 }
 
 .formTitle {

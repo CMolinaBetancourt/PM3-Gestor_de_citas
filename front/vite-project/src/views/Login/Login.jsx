@@ -4,6 +4,7 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import { useFormik } from "formik";
 import { Link, useNavigate } from "react-router-dom"; 
+import Logoheader from "../../assets/Logoheader.png";
 
 export default function Login() {
 
@@ -54,7 +55,9 @@ export default function Login() {
 
   return (
     <div className={styles.loginContainer}>
+       
       <div className={styles.loginCard}>
+        <img className={styles.logo} src={Logoheader} alt="Logo" />
         <div className={styles.loginHeader}>
           <h2>Formulario De Login</h2>
         </div>

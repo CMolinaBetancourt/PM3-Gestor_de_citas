@@ -35,6 +35,7 @@ function App() {
         <main>
            
           <Routes>
+            
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
           </Routes>
@@ -43,7 +44,6 @@ function App() {
         <>
           {!isNotFound && (
             <header>
-              {/* <img src={Logoheader} alt="Logo de la aplicación" className={styles.logo} />  */}
               <NavBar setUser={setUser} />
             </header>
           )}

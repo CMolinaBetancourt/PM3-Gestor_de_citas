@@ -25,6 +25,14 @@
   margin-bottom: 2rem;
 }
 
+.logo {
+      width: 350px;
+    height: 60px;
+    display: block; /* Importante: la imagen o div debe ser un elemento de bloque */
+    margin: 0 auto;
+}
+
+
 .loginHeader h2 {
   color:  #db0e0e; 
   font-size: 1.8rem;

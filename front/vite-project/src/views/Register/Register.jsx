@@ -5,6 +5,7 @@ import registerValidate from "../../helpers/registerValidate";
 import axios from "axios"
 import Swal from "sweetalert2"
 import { Link } from "react-router-dom"; 
+import Logoheader from "../../assets/Logoheader.png";
 
 export default function Register() {
   const [showPassword, setShowPassword] = useState(false); // State for password visibility
@@ -62,6 +63,7 @@ export default function Register() {
 
   return (
     <form className={styles.formContainer} onSubmit={formik.handleSubmit}>
+    <div className={styles.headerContainer}><img className={styles.logo} src={Logoheader} alt="Logo" /></div>
       <h2 className={styles.formTitle}>Formulario De Registro</h2>
 
       <div className={styles.formGroup}>
