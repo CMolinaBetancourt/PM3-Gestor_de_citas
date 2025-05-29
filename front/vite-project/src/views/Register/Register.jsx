@@ -42,17 +42,17 @@ export default function Register() {
             if (err.response.data.error.includes('email')) {
               Swal.fire({
                 icon: "error",
-                title: "Ya existe un usuario con el mail: ${formik.values.email}"
+                title: `Ya existe un usuario con el mail: ${values.email}`
               })
             } else if (err.response.data.error.includes('username')) {
               Swal.fire({
                 icon: "error",
-                title: "Ya existe un usuario con el username: ${formik.values.username}"
+                title: `Ya existe un usuario con el username: ${values.username}`
               })
             } else if (err.response.data.error.includes('nDni')) {
               Swal.fire({
                 icon: "error",
-                title: "Ya existe un usuario con el DNI: ${formik.values.nDni}"
+                title: `Ya existe un usuario con el nDNI: ${values.nDni}`
               })
             }
           })

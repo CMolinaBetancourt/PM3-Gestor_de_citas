@@ -31,11 +31,13 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    
 }
 
 .divp {
-    
-    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    font-family: 'Arial', sans-serif;
     padding: 3rem 2rem;
     text-align: center;
     max-width: 1200px;
@@ -61,11 +63,11 @@
     text-justify: inter-word;
 }
 
-/* Services Section */
+
 .servicesSection {
     background-color: #f9fafb;
     padding: 4rem 2rem;
-    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-family: 'Arial', Arial, sans-serif;
 }
 
 .servicesTitle {
@@ -74,7 +76,7 @@
     text-align: center;
     color: rgb(17, 16, 16);
     margin-bottom: 3rem;
-    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-family: 'Arial', Arial, sans-serif;
 }
 
 .servicesGrid {
@@ -127,13 +129,13 @@
     font-weight: 700;
     color: rgb(17, 16, 16);
     margin-bottom: 2.5rem;
-    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-family: 'Arial',  sans-serif;
 }
 
 .serviceDescription {
     color: #4b5563;
     line-height: 1.5;
-    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-family: 'Arial',  sans-serif;
     font-size: 1.5rem;
 }
 

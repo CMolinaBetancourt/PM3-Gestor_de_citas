@@ -3,7 +3,7 @@ import Logoheader from "../../assets/Logoheader.png";
 import { Link, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 
-const NavBar = ({setUser}) => {
+const NavBar = ({setUser, setDataFromBack}) => {
 const navigate = useNavigate()
 
 const handleLogout = () => {
@@ -19,12 +19,16 @@ const handleLogout = () => {
   }).then((result) => {
     if (result.isConfirmed) {
       localStorage.removeItem("user"); 
+      localStorage.removeItem("appointments"); 
+
+
       Swal.fire(
         '¡Sesión cerrada!',
         'Has cerrado tu sesión exitosamente.',
         'success'
       );
       setUser(false)
+      setDataFromBack(false)
       navigate("/login"); // Redirige después de cerrar sesión
     }
   });
@@ -53,6 +57,15 @@ const handleLogout = () => {
                 className={`${styles.navbarilA} ${location.pathname === '/misturnos' ? styles.active : ''}`}
               >
                 Mis citas
+              </Link>
+            </li>
+
+            <li className={styles.navbaril}>
+              <Link
+                to="/schedule"
+                className={`${styles.navbarilA} ${location.pathname === '/schedule' ? styles.active : ''}`}
+              >
+                Agendar cita
               </Link>
             </li>
 

@@ -1,22 +1,32 @@
-
 import { useState, useEffect } from "react";
 import Styles from "./MisTurnos.module.css";
 import Turno from "../../components/Turno/Turno.jsx";
-import axios from "axios"
+import axios from "axios";
+import NotTurns from "../../components/NotTurns/NotTurns.jsx"
 
-function MisTurnos({userId}) {
+function MisTurnos({ userId, dataFromBack,  }) {
   const [turnos, setTurnos] = useState([]);
-
+  
 
   useEffect(() => {
-  axios.get(`http://localhost:3000/users/${userId}`)
-    .then(({ data }) => {
-      setTurnos(data.data.appointments)
-    })
-    .catch((err) => {
-      console.log(err)
-    })
-}, [userId])
+    if (!dataFromBack.dataFromBack) {
+      axios
+        .get(`http://localhost:3000/users/${userId}`)
+        .then(({ data }) => {
+          localStorage.setItem(
+            "appointments",
+            JSON.stringify(data.data.appointments)
+          );
+          setTurnos(JSON.parse(localStorage.getItem("appointments")));
+          dataFromBack.setDataFromBack(true)
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    } else {
+      setTurnos(JSON.parse(localStorage.getItem("appointments")));
+    }
+  }, [userId]);
 
   return (
     <div className={Styles.contenedor}>
@@ -33,10 +43,12 @@ function MisTurnos({userId}) {
               date={turno.date}
               time={turno.time}
               status={turno.status}
+              setDataFromBack={dataFromBack.setDataFromBack}
+              turnos = {{turnos, setTurnos}}
             />
           ))
         ) : (
-          <h1> No hay turnos para mostrar </h1>
+           <NotTurns/>
         )}
       </div>
     </div>

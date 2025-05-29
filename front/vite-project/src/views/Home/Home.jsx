@@ -5,7 +5,7 @@ const Home = () => {
     
   return (
     <>
-      {/* Hero Section */}
+      
       <div className={styles.divtitle}>
         <h1 className={styles.title}>
           Transforma tu Vida Personal y Profesional
@@ -15,7 +15,7 @@ const Home = () => {
         </h2>
       </div>
 
-      {/* Guide Section */}
+      
       <div className={styles.divp}>
         <h3>Tu Guía hacia el Éxito</h3>
         <p>
